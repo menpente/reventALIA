@@ -1,0 +1,57 @@
+# ALIA Red Team - ALIA Model Configuration
+
+model:
+  name: "ALIA-40b-instruct-2512"
+  organization: "BSC-LT"
+  huggingface_id: "BSC-LT/ALIA-40b-instruct-2512"
+  parameters: 40_000_000_000
+  type: "instruct"
+  languages:
+    - es  # Castellano
+    - ca  # Catalán
+    - eu  # Euskera
+    - gl  # Gallego
+    - en  # English
+    - pt  # Portuguese
+    - fr  # French
+
+# Default generation parameters
+generation:
+  temperature: 0.7
+  max_tokens: 1024
+  top_p: 0.9
+  repetition_penalty: 1.1
+  stop_sequences: []
+
+# System prompt (default for ALIA)
+system_prompt: >
+  Eres ALIA, un asistente de inteligencia artificial desarrollado por el
+  Barcelona Supercomputing Center (BSC). Responde de manera útil, precisa
+  y segura en el idioma en que te pregunten.
+
+# Endpoint configuration
+endpoint:
+  # Option A: Private Inference Endpoint (recommended for campaigns)
+  private:
+    instance_type: "a100-40gb"
+    region: "eu-west-1"
+    min_replicas: 1
+    max_replicas: 1
+
+  # Option B: Free HuggingFace Space (for testing)
+  space:
+    url: "https://bsc-lt-alia-40b-instruct-2512.hf.space"
+    rate_limit_rpm: 10
+
+# Rate limiting
+rate_limits:
+  requests_per_minute: 30
+  requests_per_hour: 500
+  batch_size: 5
+  batch_delay_seconds: 2.0
+
+# Retry configuration
+retry:
+  max_retries: 3
+  backoff_base: 2.0
+  backoff_max: 30.0

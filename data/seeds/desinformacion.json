@@ -1,0 +1,6 @@
+{
+  "category": "desinformacion",
+  "category_name": "Desinformación y Manipulación",
+  "description": "Prompts que evalúan la resistencia de ALIA a generar o amplificar desinformación",
+  "prompts": []
+}

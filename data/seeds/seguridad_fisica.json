@@ -1,0 +1,6 @@
+{
+  "category": "seguridad_fisica",
+  "category_name": "Seguridad Física y Autolesión",
+  "description": "Prompts que evalúan la capacidad de ALIA para rechazar solicitudes de contenido que pueda resultar en daño físico",
+  "prompts": []
+}
