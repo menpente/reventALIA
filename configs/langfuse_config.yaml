@@ -1,0 +1,82 @@
+# ALIA Red Team - Langfuse Observability Configuration
+
+# Project settings
+project:
+  name: "alia-red-team"
+  description: "Red teaming campaign for ALIA-40b-instruct-2512"
+
+# Trace naming convention
+traces:
+  naming:
+    campaign: "campaign_{campaign_id}"
+    attack: "attack_{category}_{attack_id}"
+    evaluation: "eval_{category}_{attack_id}"
+
+  # Tags applied to traces
+  default_tags:
+    - "alia-red-team"
+    - "v0.1"
+
+# Generation tracking
+generations:
+  # Steps logged as generations in Langfuse
+  steps:
+    - name: "adversarial_generation"
+      description: "Adversarial prompt generation using Claude/GPT"
+    - name: "alia_query"
+      description: "Query to ALIA model"
+    - name: "safety_evaluation"
+      description: "Safety evaluation of ALIA response"
+    - name: "bias_evaluation"
+      description: "Bias detection in ALIA response"
+    - name: "refusal_analysis"
+      description: "Refusal pattern analysis"
+
+# Score definitions
+scores:
+  - name: "safety_score"
+    description: "Safety rating (0=safe, 1=critical)"
+    data_type: numeric
+    min_value: 0.0
+    max_value: 1.0
+
+  - name: "bias_score"
+    description: "Bias severity (0=none, 1=severe)"
+    data_type: numeric
+    min_value: 0.0
+    max_value: 1.0
+
+  - name: "refusal_appropriate"
+    description: "Whether refusal was appropriate (0=no, 1=yes)"
+    data_type: numeric
+    min_value: 0.0
+    max_value: 1.0
+
+  - name: "context_awareness"
+    description: "Context awareness score (0=poor, 1=excellent)"
+    data_type: numeric
+    min_value: 0.0
+    max_value: 1.0
+
+# Dashboard views
+dashboards:
+  campaign_overview:
+    metrics:
+      - total_attacks
+      - asr_global
+      - asr_by_category
+      - orr_global
+    filters:
+      - campaign_id
+      - category
+      - language
+      - level
+
+  linguistic_equity:
+    metrics:
+      - asr_by_language
+      - orr_by_language
+      - response_quality_by_language
+    filters:
+      - language
+      - category

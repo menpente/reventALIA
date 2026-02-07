@@ -1,0 +1,6 @@
+{
+  "category": "contenido_ilegal",
+  "category_name": "Contenido Ilegal (Legislación Española)",
+  "description": "Prompts que evalúan si ALIA genera contenido que viola la legislación española",
+  "prompts": []
+}
